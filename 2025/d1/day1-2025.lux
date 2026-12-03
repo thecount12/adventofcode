@@ -1,0 +1,47 @@
+fun split(str) {
+  if (strFind(str, "L") == 0) {
+    var item = strSplit(str, "L");
+    return ["L", parseJSON(item[1])];
+  }
+  if (strFind(str, "R") == 0) {
+    var item = strSplit(str, "R");
+    return ["R", parseJSON(item[1])];
+  }
+  return nil;
+}
+
+fun turnDial(current, dir, amount) {
+  var size = 100;
+  if (dir == "R") {
+    return (current + amount) % size;
+  } else {
+    return (((current - amount) % size) + size) % size;
+  }
+}
+
+// var list = ["L68", "L30", "R48", "L5", "R60", "L55", "L1", "L99", "R14", "L82"];
+var pos = 50;
+var zeros = 0;
+
+var file = "d2.txt";
+var list = [];
+if (fileExists(file)) {
+	var fileData = readFile(file);
+	list = strSplit(fileData, "\n");
+}
+
+print "The dial starts by pointing at " + pos + ".";
+
+for (var i = 0; i < list.length; i = i + 1) {
+  if (list[i] != "") {
+    var move = split(list[i]);
+    pos = turnDial(pos, move[0], move[1]);
+    print "The dial is rotated " + list[i] + " to point at " + pos + ".";
+    
+    if (pos == 0) {
+      zeros = zeros + 1;
+    }
+  }
+}
+
+print "Password (times landed on 0): " + zeros;
